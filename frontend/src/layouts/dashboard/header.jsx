@@ -14,6 +14,7 @@ import { useSettingsContext } from "src/components/settings";
 import ThemeModeToggle from "src/components/theme-mode-toggle/ThemeModeToggle";
 import { NAV, HEADER } from "../config-layout";
 import AccountPopover from "../common/account-popover";
+import { NotificationBell } from "src/components/NotificationBell";
 
 // ----------------------------------------------------------------------
 
@@ -41,6 +42,9 @@ export default function Header({ onOpenNav }) {
           <SvgColor src="/assets/icons/navbar/ic_menu_item.svg" />
         </IconButton>
       )}
+
+      {/* Notification Bell */}
+      <NotificationBell />
 
       {/* <Searchbar /> */}
 

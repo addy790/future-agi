@@ -157,14 +157,31 @@ class Evaluation(BaseModel):
             self.status = StatusChoices.COMPLETED
 
         self.save()
+        self._notify_status_change()
 
     def mark_as_processing(self):
         """Mark evaluation as currently processing."""
         self.status = StatusChoices.PROCESSING
         self.save(update_fields=["status", "updated_at"])
+        self._notify_status_change()
 
     def mark_as_failed(self, error_message):
         """Mark evaluation as failed with error message."""
         self.status = StatusChoices.FAILED
         self.error_message = error_message
         self.save(update_fields=["status", "error_message", "updated_at"])
+        self._notify_status_change()
+
+    def _notify_status_change(self):
+        """Push a live status update to anyone subscribed to this eval's channel."""
+        from model_hub.utils.utils import send_message_to_uuid
+
+        send_message_to_uuid(
+            str(self.id),
+            {
+                "type": "eval_status_update",
+                "eval_id": str(self.id),
+                "status": self.status,
+                "error_message": self.error_message,
+            },
+        )
