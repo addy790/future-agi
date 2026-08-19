@@ -35,7 +35,7 @@ export const NotificationBell = () => {
         setUnreadCount(withReadState.length);
         tasks.forEach((task) => subscribeToTask(task.id));
       })
-      .catch((err) => console.error("Failed to fetch notifications:", err));
+      .catch((err) => { /* Failed to fetch notifications */ });
   }, [isConnected, subscribeToTask]);
 
   useEffect(() => {

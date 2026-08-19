@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import PropTypes from "prop-types";
 import { useSocket } from "src/hooks/use-socket";
 
 const NotificationContext = createContext();
@@ -9,7 +10,6 @@ export const NotificationProvider = ({ children }) => {
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
-    // Fetch initial
     fetch("/model-hub/async-tasks/?limit=20")
       .then(res => res.json())
       .then(data => {
@@ -19,7 +19,9 @@ export const NotificationProvider = ({ children }) => {
           setUnreadCount(withRead.length);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        // Silent fail
+      });
   }, []);
 
   useEffect(() => {
@@ -37,7 +39,9 @@ export const NotificationProvider = ({ children }) => {
           setNotifications(prev => [newNotif, ...prev]);
           setUnreadCount(prev => prev + 1);
         }
-      } catch (e) {}
+      } catch (e) {
+        // Silent fail
+      }
     });
     return remove;
   }, [addMessageListener]);
@@ -52,6 +56,10 @@ export const NotificationProvider = ({ children }) => {
       {children}
     </NotificationContext.Provider>
   );
+};
+
+NotificationProvider.propTypes = {
+  children: PropTypes.node.isRequired,
 };
 
 export const useNotifications = () => useContext(NotificationContext);
